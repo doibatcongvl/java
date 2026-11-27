@@ -1,0 +1,35 @@
+class Rectangle {
+	double length=1;
+	double width=1;
+	Rectangle(){// khoi tao khong tham so
+	    double length=1;
+	    double width=1;
+	}
+	Rectangle(double l,double w){
+	    setLength(l);//khoi tao co tham so
+	    setWidth(w);
+	}
+	double getLength(){
+	    return length;
+	}
+	 double getWidth(){
+	    return width;
+	}
+	void setWidth(double w){
+	    if(0<w && w<20){
+	        width=w;
+	    }
+	}
+	void setLength(double l){
+	    if(0<l && l<20){
+	        length=l;
+	    }
+	}
+	double getPerimeter(){
+	    return (length+width)*2;
+	}
+	double getArea(){
+	    return length*width;
+	}
+	
+}
