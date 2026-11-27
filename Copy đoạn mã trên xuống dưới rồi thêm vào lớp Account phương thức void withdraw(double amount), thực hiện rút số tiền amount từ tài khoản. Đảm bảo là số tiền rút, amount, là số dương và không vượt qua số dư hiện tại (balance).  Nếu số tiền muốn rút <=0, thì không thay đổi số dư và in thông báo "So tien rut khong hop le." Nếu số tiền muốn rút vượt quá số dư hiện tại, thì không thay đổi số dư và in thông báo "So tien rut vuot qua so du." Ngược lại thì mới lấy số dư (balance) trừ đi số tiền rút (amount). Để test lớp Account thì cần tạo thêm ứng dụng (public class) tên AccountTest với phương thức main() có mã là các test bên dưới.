@@ -1,0 +1,50 @@
+class Account {
+	private String name; 	// tên
+	private double balance; // số dư
+
+	// Constructor có hai tham số
+	public Account(String name, double balance) {
+		this.name = name; // gán tham số name cho thuộc tính name
+		// đảm bảo balance >= 0.0; nếu không,
+		// balance vẫn giữ giá trị khởi tạo mặc định là 0.0
+		if (balance > 0.0) 		// nếu balance hợp lệ
+			this.balance = balance; // gán cho balance
+	}
+
+	// phương thức nạp thêm tiền vào tài khoản
+	public void deposit(double depositAmount) {
+		if (depositAmount > 0.0) // nếu depositAmount hợp lệ
+			balance = balance + depositAmount; // thêm vào tk
+	}
+
+	// phương thức trả về số dư
+	public double getBalance() {
+		return balance;
+	}
+
+	// phương thức sets thuộc tính name
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	// phương thức trả về thuộc tính name
+	public String getName() {
+		return name;
+	}
+
+	// dùng để h.thị đối tượng Account: System.out.println(account);
+	public String toString() {
+		return String.format("%s so du: $%.2f", name, balance);
+	}
+	
+	// ph.thức rút tiền
+	public void withdraw(double amount) {
+		 if(amount<=0){
+	        System.out.println("So tien rut khong hop le.");
+	    }else if(amount>balance){
+	        System.out.println("So tien rut vuot qua so du.");
+	    }else{
+	        balance=balance-amount;
+	    }
+	}
+}
