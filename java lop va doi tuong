@@ -1,0 +1,50 @@
+class Rectangle {
+    double length=1;
+    double width=1;
+
+        double getPerimeter() {
+            return(length+width)*2;
+        }
+
+        // phương thức tính diện tích
+        double getArea() {
+           return length*width;
+        }
+
+        // phương thức gán chiều dài
+        void setLength(double myLength) {
+            // gán giá trị cho length, nếu tham số vào thỏa mãn 0 < myLength < 20
+            if ( 0 < myLength && myLength < 20 ) {
+                length = myLength;
+            }
+        }
+        // phương thức lấy chiều dài
+        double getLength() {
+            return length;
+        }
+
+        // phương thức gán chiều rộng
+        void setWidth(double myWidth) {
+            if(0<myWidth && myWidth<20){
+                width=myWidth;
+            }
+        }
+
+        // phương thức lấy chiều rộng
+        double getWidth() {
+            return width;
+        }
+}
+
+public class Main {
+	public static void main(String[] args) {
+               // copy mã của Test vào đây
+		Rectangle rec = new Rectangle();
+		rec.setWidth(2.0);
+		rec.setLength(3.0);
+		System.out.printf("Hinh chu nhat voi kich thuoc (dai, rong): %.2f, %.2f%n", rec.getLength(), rec.getWidth());
+		System.out.printf("Chu vi: %.2f%n", rec.getPerimeter());
+		System.out.printf("Dien tich: %.2f%n", rec.getArea());
+	}
+
+}
