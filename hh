@@ -9,7 +9,7 @@ class Invoice {
 	// Constructor
 	public Invoice(String partNumber,String description,int quantity,double price){
 	    this.partNumber=partNumber;
-	    this.description=description;
+	    this.description=description;//tham so constructor phai khop
 	    if(quantity>0){
 	        this.quantity=quantity;//quantity>0, neu khong quantity=0
 	    }
