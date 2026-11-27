@@ -1,0 +1,43 @@
+// Lớp Employee: nhân viên
+class Employee {
+	// các thuộc tính private
+	 private String firstName, lastName;
+	 private double monthlySalary;
+
+	// Constructor
+    public Employee(String firstName, String lastName, double monthlySalary){
+        this.firstName=firstName;
+        this.lastName=lastName;
+        if(monthlySalary>0){
+            this.monthlySalary=monthlySalary;
+        }
+    }
+
+	// các phương thức set và get
+	public void setFirstName(String fn){
+	    firstName=fn;
+	}
+	public String getFirstName(){ //get la string, set la void
+	    return firstName;
+	}
+	public void setLastName(String ln){
+	    lastName=ln;
+	}
+	public String getLastName(){
+	    return lastName;
+	}
+	public double getMonthlySalary(){
+	    return monthlySalary;
+	}
+	public void setMonthlySalary(double s){
+	    if(s>0){
+	    monthlySalary=s;
+	}
+	}
+
+	// phương thức toString()
+        @Override
+	public String toString() {
+		return String.format("%s %s: $%.2f", this.firstName, this.lastName, this.monthlySalary);
+	}
+}
