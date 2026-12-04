@@ -1,0 +1,131 @@
+class HugeInteger{
+    int[]digits=new int[40];
+    //constructor khong tham so 
+    HugeInteger(){
+        for(int i=0;i<digits.length;i++){
+            digits[i]=0;
+        }
+    }
+    //constructor tham so string
+    public HugeInteger(String str){
+        parse(str);
+    }
+    //STRING THANH MANG chu so
+    public void parse(String str){
+        for(int i=0;i<40;i++){
+            digits[i]=0;//
+        }
+        int start=40-str.length();
+        for(int i=0;i<str.length();i++){
+            digits[start+i]=str.charAt(i)-'0';
+            //'0'bang ma ascii
+        }
+    }
+    //chuyen mang thanh String
+    @Override
+    public String toString(){
+        String kq="";
+        //bo so 0 o dau
+        int i=0;
+        while( i<39 && digits[i]==0){
+            i++;
+        }
+        //chuyen cac so con lai thanh string
+        for(;i<40;i++){
+            kq+=digits[i];
+        }
+        return kq;
+    }
+    //cong 2 hught Integer
+    public HugeInteger add(HugeInteger other){
+        HugeInteger kq=new HugeInteger();
+        int carry=0;
+        for(int i=39;i>=0;i--){
+            int sum=this.digits[i]+other.digits[i]+carry;
+            kq.digits[i]=sum%10;
+            carry=sum/10;
+        }
+        return kq;
+    }
+    //phep tru  
+    public HugeInteger subtract(HugeInteger other){
+        HugeInteger kq=new HugeInteger();
+        int borrow=0;
+        for(int i=39;i>=0;i--){
+            int sub=this.digits[i]-other.digits[i]-borrow;
+            if(sub<0){
+                sub+=10;
+                borrow=1;
+            }else{
+                borrow=0;
+            }
+            kq.digits[i]=sub;
+        }
+        return kq;
+    }
+//so sanh bang
+public boolean isEqualTo(HugeInteger other){
+    for(int i=0;i<40;i++){
+        if(this.digits[i]!=other.digits[i]){
+            return false;
+        }
+    }
+    return true;
+}
+public boolean isNotEqualTo(HugeInteger other){
+    return !isEqualTo(other);
+}
+//lon hon   
+public boolean isGreaterThan(HugeInteger other){
+    for(int i=0;i<40;i++){
+        if(this.digits[i]>other.digits[i]){
+            return true;
+        }
+         if(this.digits[i]<other.digits[i]){
+            return false;
+        }
+    }
+    return false;
+}
+//nho hon
+public boolean isLessThan(HugeInteger other){
+    return other.isGreaterThan(this);
+}
+//lon hon hoac bang 
+public boolean isGreaterThanOrEqualTo(HugeInteger other){
+    return isGreaterThan(other)||isEqualTo(other);
+}
+//kiem tra nho hon hoac bang   
+public boolean isLessThanOrEqualTo(HugeInteger other){
+    return isLessThan(other)||isEqualTo(other);
+}
+//kiem tra bang 0
+public boolean isZero(){
+    for(int i=0;i<40;i++){
+        if(digits[i]!=0){
+            return false;
+        }
+    }
+    return true;
+}
+}
+public class Main{
+    public static void main(String[]args){
+try {
+	HugeInteger hi1 = new HugeInteger("0");
+	HugeInteger hi2 = new HugeInteger("00");
+	HugeInteger hi3 = new HugeInteger("0000000000000000000000000000000000000000");
+	HugeInteger hi4 = new HugeInteger("0000000000000000000000000000000000000001");
+	System.out.println("hi1 = " + hi1);
+	System.out.println("hi2 = " + hi2);
+	System.out.println("hi3 = " + hi3);
+	System.out.println("hi4 = " + hi4);
+	System.out.println("hi1.isZero() => " + hi1.isZero());
+	System.out.println("hi2.isZero() => " + hi2.isZero());
+	System.out.println("hi3.isZero() => " + hi3.isZero());
+	System.out.println("hi4.isZero() => " + hi4.isZero());
+} catch (Exception e) {
+    e.printStackTrace();
+}
+    }
+}
