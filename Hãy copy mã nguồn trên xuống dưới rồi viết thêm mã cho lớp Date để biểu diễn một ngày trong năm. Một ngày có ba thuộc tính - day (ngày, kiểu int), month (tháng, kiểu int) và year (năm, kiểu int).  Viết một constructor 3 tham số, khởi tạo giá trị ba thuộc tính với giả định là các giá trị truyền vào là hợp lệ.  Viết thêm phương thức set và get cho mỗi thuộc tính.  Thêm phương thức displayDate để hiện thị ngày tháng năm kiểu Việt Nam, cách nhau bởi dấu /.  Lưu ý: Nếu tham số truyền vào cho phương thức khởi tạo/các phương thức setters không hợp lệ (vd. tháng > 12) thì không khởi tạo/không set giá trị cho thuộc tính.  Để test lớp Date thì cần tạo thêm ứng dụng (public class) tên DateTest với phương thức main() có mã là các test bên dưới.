@@ -1,0 +1,123 @@
+// L?p Date: ngày tháng nam
+class Date {
+	// các thu?c tính private
+	int day;
+	int month;
+	int year;
+
+	// Constructor
+	public Date(int day,int month, int year){
+	    int max=0;
+	    if(month>0 && month<=12 && year>0){
+	        
+	        switch(month){
+	            case 2:
+	                if((year%4==0 && year%100!=0)||year%400==0){
+	                    max=29;
+	                }else{
+	                    max=28;
+	                }
+	                break;
+	           case 1:case 3:case 5:case 7:case 8:case 10:case 12:
+	               max=31;
+	               break;
+	           case 4:case 6:case 9:case 11:
+                max= 30;
+                break;
+	        }
+	    
+	    if(day>0 && day<=max){
+	        this.day=day;
+	        this.month=month;
+	        this.year=year;
+	    }
+	 
+	}
+	}
+
+	// các phuong th?c set và get
+    public void setDay(int d){
+        int max=0;
+        switch(month){
+            case 2:
+                if((year%4==0 && year%100!=0)||year%400==0){
+                    max=29;
+                }else{
+                    max= 28;
+                }
+                break;
+            case 1:case 3:case 5:case 7:case 8:case 10:case 12:
+                max= 31;
+                break;
+            case 4:case 6:case 9:case 11:
+                max= 30;
+                break;
+        }
+        if(d>0 && d<=31){
+        day=d;
+    }
+    }
+    public int getDay(){
+        return day;
+    }
+    public void setMonth(int m){
+        if(m>0 && m<=12){
+            int max=0;
+            switch(m){
+                case 2:
+                    if((year%4==0 && year%100!=0)||year%400==0){
+                        max=29;
+                    }else{
+                        max=28;
+                    }
+                    break;
+                case 1: case 3: case 5: case 7:
+                case 8: case 10: case 12:
+                    max=31;
+                    break;
+                case 4: case 6: case 9: case 11:
+                    max=30;
+                    break;
+            }
+            if(m>0 && m<=12){
+                month=m;
+            }
+        }
+    }
+
+    public int getMonth(){
+        return month;
+    }
+
+    public void setYear(int y){
+        if(y>0){
+            int max=0;
+            switch(month){
+                case 2:
+                    if((y%4==0 && y%100!=0)||y%400==0){
+                        max=29;
+                    }else{
+                        max=28;
+                    }
+                    break;
+                case 1: case 3: case 5: case 7:
+                case 8: case 10: case 12:
+                    max=31;
+                    break;
+                case 4: case 6: case 9: case 11:
+                    max=30;
+                    break;
+            }
+            if(y>0){
+                year=y;
+            }
+        }
+    }
+
+    public int getYear(){
+        return year;
+    }
+    public void displayDate(){
+        System.out.printf("%d/%d/%d",day,month,year);
+    }
+}
